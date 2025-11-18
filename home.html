@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Jihun's Web · Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    /* 전체 기본 설정 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", system-ui, sans-serif;
+      background-color: #f5f5f7;
+      color: #111111;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 헤더 + 메뉴 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(245, 245, 247, 0.92);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    nav a {
+      font-size: 14px;
+      margin-left: 14px;
+      color: #555555;
+    }
+
+    nav a:hover {
+      color: #111111;
+    }
+
+    /* Hero 영역 */
+    .hero {
+      padding: 48px 0 32px 0;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px 0;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: #555555;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    /* 섹션 공통 */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    /* 카드 공통 */
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .card p {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444444;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #dddddd;
+      margin-top: 8px;
+    }
+
+    .card-link:hover {
+      background: #111111;
+      color: #ffffff;
+      border-color: #111111;
+    }
+
+    /* 자기소개 + 사진 */
+    .intro-grid {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .intro-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #e5e5f0, #fdfdfd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #666666;
+      text-align: center;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    /* 리스트 형태(사업/프로젝트/책/블로그 요약) */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .item-main {
+      font-weight: 500;
+    }
+
+    .item-sub {
+      font-size: 12px;
+      color: #777777;
+    }
+
+    .badge {
+      font-size: 11px;
+      color: #555555;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f2f2f7;
+      white-space: nowrap;
+      margin-left: 6px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 40px 0;
+      font-size: 12px;
+      color: #999999;
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 30px;
+      }
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .guest-input {
+      width: 200px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .guest-textarea {
+      width: 100%;
+      height: 60px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    .guest-button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      background: black;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 헤더 + 메뉴 -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">JIHUN'S WEB</div>
+      <nav>
+        <a href="home.html">home</a>
+        <a href="bussiness.html">business</a>
+        <a href="project.html">project</a>
+        <a href="blog.html">blog</a>
+        <a href="book.html">book</a>
+        <a href="contact.html">contact</a>
+        <a href="about.html">about</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 -->
+  <main>
+    <div class="container">
+
+      <!-- Hero -->
+      <section class="hero">
+        <h1 class="hero-title">윤지훈의 홈</h1>
+        <p class="hero-subtitle">
+          이커머스 사업, 코딩, 독서, 운동을 좋아하는 윤지훈의 개인 웹사이트입니다. 
+          여기에서 저가 하는 사업과 프로젝트, 공부 기록과 생각들을 정리했습니다.
+        </p>
+      </section>
+
+      <!-- 1. 자기소개 + 사진 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">자기 소개</h2>
+          <span class="section-label">About · Profile</span>
+        </div>
+
+        <div class="card">
+          <div class="intro-grid">
+            <div class="intro-photo">
+              <img src="img/profile.jpg" alt="윤지훈 프로필" class="profile-img">
+            </div>
+            <div>
+              <p>안녕하세요. 저는 이커머스 사업, 코딩, 독서, 운동을 하는 <strong>윤지훈</strong>입니다.</p>
+              <p>하루 6시간씩 코딩을 공부하며, 직접 수익형 웹사이트와 프로그램을 만들기 위한
+                “코딩 고수 되기 프로젝트”를 진행하고 있습니다.</p>
+              <p>이 홈 화면은 저의 모든 페이지(사업, 프로젝트, 책, 블로그)로 이어지는 메인 허브 역할을 합니다.</p>
+              <a class="card-link" href="about.html">자세한 소개 보러가기 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 진행 중인 사업 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">진행 중인 사업</h2>
+          <span class="section-label">Business</span>
+        </div>
+
+        <div class="card">
+          <div class="item-list">
+            <div>
+              <div class="item-main">
+                수익형 웹사이트 구축 <span class="badge">진행 중</span>
+              </div>
+              <div class="item-sub">
+                드랍쉬핑, AI를 활용한 마케팅 등을 실험하면서 실제 매출이 나는 웹사이트를 만드는 것이 목표입니다.
+              </div>
+            </div>
+
+            <div>
+              <div class="item-main">
+                커머스 브랜드 구축 <span class="badge">휴업 중</span>
+              </div>
+              <div class="item-sub">
+                현재 개인적인 사정으로 잠시 중단한 상태이며 곧 재개할 예정입니다.
+              </div>
+            </div>
+          </div>
+
+          <a class="card-link" href="bussiness.html">사업 페이지로 이동 →</a>
+        </div>
+      </section>
+
+      <!-- 3. 진행 중인 프로젝트 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">진행 중인 프로젝트</h2>
+          <span class="section-label">Projects</span>
+        </div>
+
+        <div class="card">
+          <div class="item-list">
+            <div>
+              <div class="item-main">
+                코딩 고수 되기 프로젝트 <span class="badge">Day 2</span>
+              </div>
+              <div class="item-sub">
+                한 달 동안 매일 6시간씩 웹 개발을 공부하면서, 실제로 돌아가는 사이트를 만들고 기록합니다.
+              </div>
+            </div>
+
+            <div>
+              <div class="item-main">
+                개인 웹사이트 구축 <span class="badge">빌드 중</span>
+              </div>
+              <div class="item-sub">
+                home, blog, business, project, book, contact, about 페이지를 연결해서
+                하나의 완성된 개인 사이트로 만드는 작업입니다.
+              </div>
+            </div>
+          </div>
+
+          <a class="card-link" href="project.html">프로젝트 자세히 보기 →</a>
+        </div>
+      </section>
+
+      <!-- 4. 읽은 책들 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">읽은 책들</h2>
+          <span class="section-label">Books</span>
+        </div>
+
+        <div class="card">
+          <div class="item-list">
+            <div>
+              <div class="item-main">부의 인문학 <span class="badge">완독</span></div>
+              <div class="item-sub">돈과 인생에 대한 관점을 정리해준 책. 사업 마인드에 큰 영향을 줍니다.</div>
+            </div>
+
+            <div>
+              <div class="item-main">부의 추월차선 <span class="badge">읽는 중</span></div>
+              <div class="item-sub">최초로 읽은 부에 관한 책. 시간 당 돈을 개수 당 돈으로 바꿔야 한다는 점이 인상깊습니다.</div>
+            </div>
+          </div>
+
+          <a class="card-link" href="book.html">책 기록 보러가기 →</a>
+        </div>
+      </section>
+
+      <!-- 5. 블로그 글 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">블로그 글</h2>
+          <span class="section-label">Blog</span>
+        </div>
+
+        <div class="card">
+          <div class="item-list">
+            <div>
+              <div class="item-main">Day 1 · 첫 웹페이지와 GitHub 배포</div>
+              <div class="item-sub">HTML 기초를 배우고, 인생 첫 웹페이지를 인터넷에 올린 과정.</div>
+            </div>
+
+            <div>
+              <div class="item-main">Day 2 · 블로그 레이아웃 만들기</div>
+              <div class="item-sub">시맨틱 태그와 CSS로 블로그 구조를 잡고, 댓글 폼까지 만들어 본 날.</div>
+            </div>
+          </div>
+
+          <a class="card-link" href="blog.html">블로그 전체 보러가기 →</a>
+        </div>
+      </section>
+
+      <!-- 6. 방문록 -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">방문록</h2>
+          <span class="section-label">Guestbook</span>
+        </div>
+      
+        <div class="card guestbook-card">
+      
+          <!-- 입력 폼 -->
+          <div class="guest-form">
+            <input id="guest-name" class="guest-input" type="text" placeholder="이름 입력">
+      
+            <textarea id="guest-comment" class="guest-textarea" placeholder="코멘트 작성"></textarea>
+      
+            <button id="guest-submit" class="guest-button">등록</button>
+          </div>
+      
+          <h3 class="guest-title">작성된 방문록</h3>
+      
+          <div id="guestbook-list" class="guest-list"></div>
+        </div>
+      </section>
+
+
+    </div>
+  </main>
+
+  <footer>
+    © 2025 윤지훈. All rights reserved.
+  </footer>
+
+  <script>
+    // 기존 방문록 불러오기 (없으면 빈 배열)
+    let guestbook = JSON.parse(localStorage.getItem("guestbook") || "[]");
+
+    // 방문록 화면 렌더링
+    function renderGuestbook() {
+      const list = document.getElementById("guestbook-list");
+      list.innerHTML = "";
+
+      guestbook.forEach(entry => {
+        const item = document.createElement("div");
+        item.className = "guest-item";
+        item.innerHTML = `
+          <strong>${entry.name}</strong><br>
+          <span style="color:#555">${entry.comment}</span>
+        `;
+        list.appendChild(item);
+      });
+    }
+
+    // 등록 버튼 이벤트
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("guest-submit").addEventListener("click", () => {
+        const name = document.getElementById("guest-name").value.trim();
+        const comment = document.getElementById("guest-comment").value.trim();
+
+        if (!name || !comment) {
+          alert("이름과 코멘트를 모두 입력하세요!");
+          return;
+        }
+
+        // 데이터 추가
+        guestbook.push({ name, comment });
+
+        // 저장
+        localStorage.setItem("guestbook", JSON.stringify(guestbook));
+
+        // 렌더링
+        renderGuestbook();
+
+        // 초기화
+        document.getElementById("guest-name").value = "";
+        document.getElementById("guest-comment").value = "";
+      });
+    });
+
+    // 페이지 처음 로딩될 때 방문록 출력
+    renderGuestbook();
+  </script>
+
+</body>
+</html>
